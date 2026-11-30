@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dongle Volume Fix</string>
+    <string name="service_name">Dongle Volume Fix</string>
+    <string name="service_description">Makes each press of the volume buttons on headphones plugged into the Apple USB-C to 3.5 mm adapter change the volume by exactly one step. The adapter never reports the button as released, so without this the volume runs to max or zero. Only volume keys from that adapter are touched; no screen content is read.</string>
+</resources>

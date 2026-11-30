@@ -3,5 +3,18 @@ USER root
 # adb for phones on USB (the launcher mounts the host's /dev/bus/usb)
 RUN curl -fsSL https://dl.google.com/android/repository/platform-tools-latest-linux.zip -o /tmp/pt.zip \
     && unzip -q /tmp/pt.zip -d /opt && rm /tmp/pt.zip && chmod -R a+rX /opt/platform-tools
-ENV PATH=${PATH}:/opt/platform-tools
+
+# JDK + Android SDK (platform 36, build-tools 36.0.0) for building the app with build.sh
+# qrencode: to show a wireless-debugging pairing QR code in the terminal
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-21-jdk-headless qrencode \
+    && rm -rf /var/lib/apt/lists/*
+ENV ANDROID_HOME=/opt/android-sdk
+RUN mkdir -p $ANDROID_HOME/cmdline-tools \
+    && curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o /tmp/ct.zip \
+    && unzip -q /tmp/ct.zip -d /tmp/ct && mv /tmp/ct/cmdline-tools $ANDROID_HOME/cmdline-tools/latest \
+    && rm -rf /tmp/ct /tmp/ct.zip \
+    && yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME \
+        "platforms;android-36" "build-tools;36.0.0" > /dev/null \
+    && chmod -R a+rX $ANDROID_HOME
+ENV PATH=${PATH}:/opt/platform-tools:/opt/android-sdk/build-tools/36.0.0
 USER dev
